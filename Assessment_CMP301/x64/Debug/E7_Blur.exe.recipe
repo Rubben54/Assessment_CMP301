@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>E:\ECHO\cmp301-postprocess-mghermanecho-master\cmp301-postprocess-mghermanecho-master\E7_Blur\x64\Debug\E7_Blur.exe</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles>
+    <ContentFile>
+      <FullPath>E:\ECHO\cmp301-postprocess-mghermanecho-master\cmp301-postprocess-mghermanecho-master\E7_Blur\E7_Blur\horizontalBlur_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\cmp301-postprocess-mghermanecho-master\cmp301-postprocess-mghermanecho-master\E7_Blur\E7_Blur\horizontalBlur_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\cmp301-postprocess-mghermanecho-master\cmp301-postprocess-mghermanecho-master\E7_Blur\E7_Blur\light_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\cmp301-postprocess-mghermanecho-master\cmp301-postprocess-mghermanecho-master\E7_Blur\E7_Blur\light_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\cmp301-postprocess-mghermanecho-master\cmp301-postprocess-mghermanecho-master\E7_Blur\E7_Blur\texture_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\cmp301-postprocess-mghermanecho-master\cmp301-postprocess-mghermanecho-master\E7_Blur\E7_Blur\texture_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\cmp301-postprocess-mghermanecho-master\cmp301-postprocess-mghermanecho-master\E7_Blur\E7_Blur\verticalBlur_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\cmp301-postprocess-mghermanecho-master\cmp301-postprocess-mghermanecho-master\E7_Blur\E7_Blur\verticalBlur_vs.cso</FullPath>
+    </ContentFile>
+  </ContentFiles>
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>

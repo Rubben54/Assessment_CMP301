@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301_GraphicsProgramming\x64\Debug\Assessment_CMP301.exe</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\horizontalBlur_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\horizontalBlur_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\light_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\light_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\texture_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\texture_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\verticalBlur_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\verticalBlur_vs.cso</FullPath>
+    </ContentFile>
+  </ContentFiles>
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>
