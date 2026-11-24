@@ -71,15 +71,15 @@ protected:
 	ID3D11Device* renderer;
 	HWND hwnd;
 	
-	ID3D11VertexShader* vertexShader;
-	ID3D11PixelShader* pixelShader;
-	ID3D11HullShader* hullShader;
-	ID3D11DomainShader* domainShader;
-	ID3D11GeometryShader* geometryShader;
-	ID3D11ComputeShader* computeShader;
-	ID3D11InputLayout* layout;
-	ID3D11Buffer* matrixBuffer;
-	ID3D11SamplerState* sampleState;
+	ID3D11VertexShader* vertexShader = nullptr;
+	ID3D11PixelShader* pixelShader = nullptr;
+	ID3D11HullShader* hullShader = nullptr;
+	ID3D11DomainShader* domainShader = nullptr;
+	ID3D11GeometryShader* geometryShader = nullptr;
+	ID3D11ComputeShader* computeShader = nullptr;
+	ID3D11InputLayout* layout = nullptr;
+	ID3D11Buffer* matrixBuffer = nullptr;
+	ID3D11SamplerState* sampleState = nullptr;
 };
 
 #endif

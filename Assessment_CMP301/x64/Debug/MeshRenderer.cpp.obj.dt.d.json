@@ -1,11 +1,11 @@
 {
     "Version": "1.1",
     "Data": {
-        "Source": "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\scene\\meshrenderer.cpp",
+        "Source": "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\meshrenderer.cpp",
         "ProvidedModule": "",
         "Includes": [
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\scene\\meshrenderer.h",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\include\\basemesh.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\meshrenderer.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\include\\basemesh.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\d3d11.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\shared\\rpc.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\windows.h",
@@ -278,10 +278,10 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\directxmathvector.inl",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\directxmathmatrix.inl",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\directxmathmisc.inl",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\scene\\component.h",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\scene\\rendercontext.h",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\scene\\material.h",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\scene\\gameobject.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\internal\\component.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\rendercontext.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\material.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\internal\\gameobject.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\memory",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\yvals_core.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\xkeycheck.h",
@@ -335,7 +335,7 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\xstring",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\cctype",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\vector",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\scene\\transform.h"
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\internal\\transform.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

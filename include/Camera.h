@@ -43,6 +43,8 @@ public:
 	XMMATRIX getOrthoViewMatrix();	///< Get current orthographic view matrix for camera
 
 	void setFrameTime(float);
+	void setMoveSpeed(float s) { moveSpeed = s; }	///< Set movement speed (units per second)
+	float getMoveSpeed() const { return moveSpeed; }
 
 	void moveForward();			///< default function for moving forward
 	void moveBackward();		///< default function for moving backward
@@ -63,6 +65,7 @@ private:
 	XMMATRIX orthoMatrix;	///< current orthographic matrix
 	float speed, frameTime;	///< movement speed and time variables
 	float lookSpeed;		///< rotation speed
+	float moveSpeed;		///< movement speed in units per second
 };
 
 #endif

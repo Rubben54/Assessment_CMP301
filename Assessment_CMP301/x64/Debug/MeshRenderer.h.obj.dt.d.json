@@ -1,10 +1,10 @@
 {
     "Version": "1.1",
     "Data": {
-        "Source": "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\e7_blur\\scene\\meshrenderer.h",
+        "Source": "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\meshrenderer.h",
         "ProvidedModule": "",
         "Includes": [
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\include\\basemesh.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\include\\basemesh.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\d3d11.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\shared\\rpc.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\windows.h",
@@ -277,9 +277,9 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\directxmathvector.inl",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\directxmathmatrix.inl",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\directxmathmisc.inl",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\e7_blur\\scene\\component.h",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\e7_blur\\scene\\rendercontext.h",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\e7_blur\\scene\\material.h"
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\internal\\component.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\rendercontext.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\material.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
