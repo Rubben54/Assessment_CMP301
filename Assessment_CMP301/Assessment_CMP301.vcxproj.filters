@@ -66,6 +66,12 @@
     <ClCompile Include="TerrainShader.cpp">
       <Filter>Source Files\Shaders</Filter>
     </ClCompile>
+    <ClCompile Include="TerrainDepthShader.cpp">
+      <Filter>Source Files\Shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="DepthShader.cpp">
+      <Filter>Source Files\Shaders</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App1.h">
@@ -107,6 +113,12 @@
     <ClInclude Include="TerrainShader.h">
       <Filter>Header Files\Shaders</Filter>
     </ClInclude>
+    <ClInclude Include="TerrainDepthShader.h">
+      <Filter>Header Files\Shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="DepthShader.h">
+      <Filter>Header Files\Shaders</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shaders\horizontalBlur_ps.hlsl">
@@ -138,6 +150,12 @@
     </FxCompile>
     <FxCompile Include="terrain_vs.hlsl">
       <Filter>Resource Files\terrain</Filter>
+    </FxCompile>
+    <FxCompile Include="terrain_depth_vs.hlsl">
+      <Filter>Resource Files\terrain</Filter>
+    </FxCompile>
+    <FxCompile Include="depth_vs.hlsl">
+      <Filter>Resource Files</Filter>
     </FxCompile>
   </ItemGroup>
 </Project>

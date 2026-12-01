@@ -44,13 +44,14 @@ ShadowMap::ShadowMap(ID3D11Device* device, int mWidth, int mHeight)
 	viewport.TopLeftY = 0.0f;
 
 	//NULL render target
-	renderTargets[1] = { 0 };
+	renderTargets[0] = nullptr;
 }
 
 ShadowMap::~ShadowMap()
 {
-	delete mDepthMapDSV;
-	delete mDepthMapSRV;
+	if (mDepthMapDSV) mDepthMapDSV->Release();
+	if (mDepthMapSRV) mDepthMapSRV->Release();
+	if (depthMap) depthMap->Release();
 }
 
 void ShadowMap::BindDsvAndSetNullRenderTarget(ID3D11DeviceContext* dc)
@@ -59,7 +60,7 @@ void ShadowMap::BindDsvAndSetNullRenderTarget(ID3D11DeviceContext* dc)
 
 	// Set null render target because we are only going to draw to depth buffer.
 	// Setting a null render target will disable color writes.
-	//ID3D11RenderTargetView* renderTargets[1] = { 0 };
+	//ID3D11RenderTargetView* renderTargets[0] = nullptr;
 	dc->OMSetRenderTargets(1, renderTargets, mDepthMapDSV);
 
 	dc->ClearDepthStencilView(mDepthMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);

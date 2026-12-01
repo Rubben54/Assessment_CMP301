@@ -432,7 +432,8 @@
             "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\include\\light.h",
             "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\include\\rendertexture.h",
             "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\include\\shadowmap.h",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\terrainshader.h"
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\terrainshader.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\terraindepthshader.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

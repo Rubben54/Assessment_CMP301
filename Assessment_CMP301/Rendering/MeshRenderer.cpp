@@ -10,7 +10,7 @@ void MeshRenderer::Render(const RenderContext& rc)
 	{
 		// Depth pass (or any other pass that replaces the material): only casters take part.
 		if (!castShadows) return;
-		m = rc.overrideMaterial;
+		m = depthMaterial ? depthMaterial : rc.overrideMaterial;
 	}
 	if (!m) return;
 

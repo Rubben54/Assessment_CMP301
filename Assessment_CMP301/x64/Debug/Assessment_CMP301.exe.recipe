@@ -7,6 +7,9 @@
   </ProjectOutputs>
   <ContentFiles>
     <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\depth_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
       <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\horizontalBlur_ps.cso</FullPath>
     </ContentFile>
     <ContentFile>
@@ -29,6 +32,9 @@
     </ContentFile>
     <ContentFile>
       <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\verticalBlur_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\terrain_depth_vs.cso</FullPath>
     </ContentFile>
     <ContentFile>
       <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\terrain_ps.cso</FullPath>

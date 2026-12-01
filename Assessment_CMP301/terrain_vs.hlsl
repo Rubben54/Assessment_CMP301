@@ -6,6 +6,8 @@ cbuffer MatrixBuffer : register(b0)
     matrix worldMatrix;
     matrix viewMatrix;
     matrix projectionMatrix;
+    matrix lightViewMatrix[3];        // 0 = sun, 1..2 = spot lights
+    matrix lightProjectionMatrix[3];
 };
 
 cbuffer TerrainBuffer : register(b1)
@@ -26,9 +28,13 @@ struct InputType
 struct OutputType
 {
     float4 position : SV_POSITION;
+    float4 lightViewPos0 : TEXCOORD2;
+    float4 lightViewPos1 : TEXCOORD3;
+    float4 lightViewPos2 : TEXCOORD4;
+    float3 worldPos : TEXCOORD5;
     float2 tex : TEXCOORD0;
     float3 normal : NORMAL;
-    float islandHeight : TEXCOORD1;   // raw height map value 0..1, used to cut the sea-level ring
+    float islandHeight : TEXCOORD1;  
 };
 
 float SampleHeight(float2 uv)
@@ -42,6 +48,12 @@ OutputType main(InputType input)
     
     float height = SampleHeight(input.tex);
     input.position.y += height;
+    
+    float4 worldPos = mul(input.position, worldMatrix);
+    output.worldPos = worldPos.xyz;
+    output.lightViewPos0 = mul(mul(worldPos, lightViewMatrix[0]), lightProjectionMatrix[0]);
+    output.lightViewPos1 = mul(mul(worldPos, lightViewMatrix[1]), lightProjectionMatrix[1]);
+    output.lightViewPos2 = mul(mul(worldPos, lightViewMatrix[2]), lightProjectionMatrix[2]);
     
     float hL = SampleHeight(input.tex + float2(-uvStep, 0.0f));
     float hR = SampleHeight(input.tex + float2(uvStep, 0.0f));

@@ -16,6 +16,10 @@ public:
 	void SetCastShadows(bool value) { castShadows = value; }
 	bool GetCastShadows() const { return castShadows; }
 
+	// Material used for THIS object in depth passes. Needed when the depth shader must reproduce the object's own
+	// vertex deformation (the terrain). If null, the pass's RenderContext::overrideMaterial is used.
+	void SetDepthMaterial(Material* m) { depthMaterial = m; }
+
 	// Meshes drawn through a BaseMesh pointer always get the default topology argument, even if their own
 	// sendData() has a different default (TessellationMesh). So the topology is passed explicitly here:
 	// use D3D11_PRIMITIVE_TOPOLOGY_3_CONTROL_POINT_PATCHLIST (or _4_) for tessellated meshes.
@@ -26,6 +30,7 @@ public:
 private:
 	BaseMesh* mesh = nullptr;
 	Material* material = nullptr;
+	Material* depthMaterial = nullptr;
 	bool castShadows = true;
 	D3D_PRIMITIVE_TOPOLOGY topology = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 };

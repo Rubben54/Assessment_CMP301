@@ -26,6 +26,12 @@ TerrainShader::~TerrainShader()
 		lightBuffer = 0;
 	}
 
+	if (shadowSamplerState) 
+	{
+		shadowSamplerState->Release();
+		shadowSamplerState = 0;
+	}
+
 	// Release base shader components
 	BaseShader::~BaseShader();
 }
@@ -81,56 +87,81 @@ void TerrainShader::initShader(const wchar_t* vs, const wchar_t* ps)
 	samplerDesc.MaxLOD = D3D11_FLOAT32_MAX;
 	renderer->CreateSamplerState(&samplerDesc, &sampleState);
 
+	D3D11_SAMPLER_DESC shadowSamplerDesc{};
+	shadowSamplerDesc.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
+	shadowSamplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_BORDER;
+	shadowSamplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_BORDER;
+	shadowSamplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_BORDER;
+	shadowSamplerDesc.MipLODBias = 0.0f;
+	shadowSamplerDesc.MaxAnisotropy = 1;
+	shadowSamplerDesc.ComparisonFunc = D3D11_COMPARISON_ALWAYS;
+	shadowSamplerDesc.BorderColor[0] = 1.0f;
+	shadowSamplerDesc.BorderColor[1] = 1.0f;
+	shadowSamplerDesc.BorderColor[2] = 1.0f;
+	shadowSamplerDesc.BorderColor[3] = 1.0f;
+	renderer->CreateSamplerState(&shadowSamplerDesc, &shadowSamplerState);
+
 }
 
-void TerrainShader::setShaderParameters(ID3D11DeviceContext* deviceContext, const XMMATRIX& world, const XMMATRIX& view, const XMMATRIX& projection, ID3D11ShaderResourceView* grassTexture, ID3D11ShaderResourceView* rockTexture, ID3D11ShaderResourceView* mudTexture, ID3D11ShaderResourceView* heightMap,
-	Light* light, float heightScale, float uvStep, float cellSize, bool debugNormals)
+void TerrainShader::setShaderParameters(ID3D11DeviceContext* deviceContext, const XMMATRIX& world, const XMMATRIX& view, const XMMATRIX& projection,
+	ID3D11ShaderResourceView* grassTexture, ID3D11ShaderResourceView* rockTexture, ID3D11ShaderResourceView* mudTexture, ID3D11ShaderResourceView* heightMap,
+	Light* const* lights, ID3D11ShaderResourceView* const* shadowMaps,
+	float heightScale, float uvStep, float cellSize, bool debugNormals, float shadowBias, float spotAngleDegrees)
 {
-	HRESULT result;
 	D3D11_MAPPED_SUBRESOURCE mappedResource;
-	MatrixBufferType* dataPtr;
-	unsigned int bufferNumber;
-	// Transpose the matrices to prepare them for the shader.
-	XMMATRIX tworld = XMMatrixTranspose(world);
-	XMMATRIX tview = XMMatrixTranspose(view);
-	XMMATRIX tproj = XMMatrixTranspose(projection);
-	// Lock the constant buffer so it can be written to.
-	result = deviceContext->Map(matrixBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
-	dataPtr = (MatrixBufferType*)mappedResource.pData;
-	dataPtr->world = tworld;	// Copy the matrices into the constant buffer.
-	dataPtr->view = tview;
-	dataPtr->projection = tproj;
-	deviceContext->Unmap(matrixBuffer, 0);	// Unlock the constant buffer.
-	bufferNumber = 0;	// Set the position of the constant buffer in the vertex shader.
-	deviceContext->VSSetConstantBuffers(bufferNumber, 1, &matrixBuffer);
 
+	// Matrices (world, view, projection + view/projection of every light; light 0 is orthographic, 1..2 perspective)
+	deviceContext->Map(matrixBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
+	MatrixBufferType* dataPtr = (MatrixBufferType*)mappedResource.pData;
+	dataPtr->world = XMMatrixTranspose(world);
+	dataPtr->view = XMMatrixTranspose(view);
+	dataPtr->projection = XMMatrixTranspose(projection);
+	for (int i = 0; i < 3; i++)
+	{
+		dataPtr->lightView[i] = XMMatrixTranspose(lights[i]->getViewMatrix());
+		dataPtr->lightProjection[i] = XMMatrixTranspose(i == 0 ? lights[i]->getOrthoMatrix() : lights[i]->getProjectionMatrix());
+	}
+	deviceContext->Unmap(matrixBuffer, 0);
+	deviceContext->VSSetConstantBuffers(0, 1, &matrixBuffer);
 
-	TerrainBufferType* terrainPtr;
+	// Terrain parameters
 	deviceContext->Map(terrainBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
-	terrainPtr = (TerrainBufferType*)mappedResource.pData;
+	TerrainBufferType* terrainPtr = (TerrainBufferType*)mappedResource.pData;
 	terrainPtr->heightScale = heightScale;
 	terrainPtr->uvStep = uvStep;
 	terrainPtr->cellSize = cellSize;
 	terrainPtr->padding = 0.f;
-	deviceContext->Unmap(terrainBuffer, 0);	
+	deviceContext->Unmap(terrainBuffer, 0);
 
-	LightBufferType* lightPtr;
+	// Lights
 	deviceContext->Map(lightBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
-	lightPtr = (LightBufferType*)mappedResource.pData;
-	lightPtr->ambientColour = light->getAmbientColour();
-	lightPtr->diffuse = light->getDiffuseColour();
-	lightPtr->direction = light->getDirection();
-	lightPtr->debugNormals = debugNormals ? 1.0f : 0.0f;
+	LightBufferType* lightPtr = (LightBufferType*)mappedResource.pData;
+	lightPtr->ambientColour = lights[0]->getAmbientColour();
+	lightPtr->params = XMFLOAT4(debugNormals ? 1.0f : 0.0f, shadowBias, shadowBias * 100.0f, 0.0f);   // spot bias is in world units
+	float spotCos = cosf(XMConvertToRadians(spotAngleDegrees));
+	for (int i = 0; i < 3; i++)
+	{
+		XMFLOAT4 d = lights[i]->getDiffuseColour();
+		XMFLOAT3 p = lights[i]->getPosition();
+		XMFLOAT3 dir = lights[i]->getDirection();
+		XMVECTOR n = XMVector3Normalize(XMLoadFloat3(&dir));
+		XMStoreFloat3(&dir, n);
+		lightPtr->lights[i].diffuse = d;
+		lightPtr->lights[i].position = XMFLOAT4(p.x, p.y, p.z, 1.0f);
+		lightPtr->lights[i].direction = XMFLOAT4(dir.x, dir.y, dir.z, i == 0 ? 0.0f : spotCos);
+	}
 	deviceContext->Unmap(lightBuffer, 0);
 
-	deviceContext->VSSetConstantBuffers(1, 1, &terrainBuffer);	// Now set the constant buffer in the vertex shader with the updated values.
-	deviceContext->VSSetShaderResources(0, 1, &heightMap);	// Set shader texture resource in the pixel shader.
-	deviceContext->VSSetSamplers(0, 1, &sampleState);	// Set shader sampler in the pixel shader.
+	deviceContext->VSSetConstantBuffers(1, 1, &terrainBuffer);
+	deviceContext->VSSetShaderResources(0, 1, &heightMap);
+	deviceContext->VSSetSamplers(0, 1, &sampleState);
 
-	deviceContext->PSSetConstantBuffers(0, 1, &lightBuffer);	// Now set the constant buffer in the pixel shader with the updated values.
+	deviceContext->PSSetConstantBuffers(0, 1, &lightBuffer);
 	deviceContext->PSSetShaderResources(0, 1, &grassTexture);
 	deviceContext->PSSetShaderResources(1, 1, &rockTexture);
-	deviceContext->PSSetShaderResources(2, 1, &mudTexture);	// Set shader texture resource in the pixel shader.
+	deviceContext->PSSetShaderResources(2, 1, &mudTexture);
 	deviceContext->PSSetShaderResources(3, 1, &heightMap);
-	deviceContext->PSSetSamplers(0, 1, &sampleState);	// Set shader sampler in the pixel shader.
+	deviceContext->PSSetShaderResources(4, 3, shadowMaps);   // t4 = sun, t5 = spot 1, t6 = spot 2
+	deviceContext->PSSetSamplers(0, 1, &sampleState);
+	deviceContext->PSSetSamplers(1, 1, &shadowSamplerState);
 }
