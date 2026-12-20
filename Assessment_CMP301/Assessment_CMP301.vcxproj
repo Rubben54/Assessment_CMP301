@@ -197,6 +197,7 @@
     <ClInclude Include="TerrainShader.h" />
     <ClInclude Include="TerrainPatchMesh.h" />
     <ClInclude Include="TerrainTess.h" />
+    <ClInclude Include="SceneData.h" />
     <ClInclude Include="PostShader.h" />
     <ClInclude Include="TextureShader.h" />
     <ClInclude Include="VerticalBlurShader.h" />

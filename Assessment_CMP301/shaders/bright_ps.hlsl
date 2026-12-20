@@ -1,6 +1,3 @@
-// BLOOM, PASS 1: BRIGHT PASS  (to be written by Ruben)
-// Input : t0 = the finished scene (render texture, float)
-// Output: only the bright parts of the scene (everything else black), drawn into a HALF size texture
 Texture2D sceneTexture : register(t0);
 SamplerState sampler0 : register(s0);
 

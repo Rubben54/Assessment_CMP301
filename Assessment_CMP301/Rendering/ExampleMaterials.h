@@ -1,8 +1,5 @@
 #pragma once
 
-// Two ready-made materials around the shaders that already exist in this project, so the scene graph
-// can be tried right away. For every new shader (shadow shader, terrain shader, depth shader, ...)
-// write a class like these: keep the shader pointer and whatever it needs, forward in Draw().
 
 #include "Material.h"
 #include "../TextureShader.h"
@@ -63,7 +60,7 @@ public:
 	{
 		shader->setShaderParameters(rc.deviceContext, world, rc.View(), rc.Projection(), grassTexture, rockTexture, mudTexture, heightMap,
 			lights, shadowMaps, *heightScale, *uvStep, *cellSize, *debugNormals, *shadowBias, *spotAngle, camera->getPosition(), *tess);
-		shader->beginStats(rc.deviceContext);   // counts the triangles the tessellated terrain produces
+		shader->beginStats(rc.deviceContext);
 		shader->render(rc.deviceContext, indexCount);
 		shader->endStats(rc.deviceContext);
 	}
@@ -125,7 +122,6 @@ private:
 class SceneMaterial : public Material
 {
 public:
-	// lights / shadowMaps point at arrays of 3 owned by App1 (0 = sun, 1..2 = spot lights)
 	SceneMaterial(SceneShader* shader, ID3D11ShaderResourceView* texture, Light* const* lights, ID3D11ShaderResourceView* const* shadowMaps, float* shadowBias, float* spotAngle)
 		: shader(shader), texture(texture), lights(lights), shadowMaps(shadowMaps), shadowBias(shadowBias), spotAngle(spotAngle) {}
 
@@ -173,16 +169,16 @@ class WaterMaterial : public Material
 {
 public:
 	WaterMaterial(WaterShader* shader, D3D* renderer, ID3D11ShaderResourceView* waterTex, ID3D11ShaderResourceView* heightMap,
-		const WaterSettings* settings, const float* time, Light* sun, Camera* camera, float mode)
-		: shader(shader), renderer(renderer), waterTex(waterTex), heightMap(heightMap), s(settings), time(time), sun(sun), camera(camera), mode(mode) {
+		const WaterSettings* settings, const float* time, Light* sun, Camera* camera)
+		: shader(shader), renderer(renderer), waterTex(waterTex), heightMap(heightMap), s(settings), time(time), sun(sun), camera(camera) {
 	}
 
 	void Draw(const RenderContext& rc, const DirectX::XMMATRIX& world, int indexCount) override
 	{
 		WaterShader::WaterParams p{};
 		p.wave = DirectX::XMFLOAT4(*time, s->amplitude, s->frequency, s->speed);
-		p.look = DirectX::XMFLOAT4(s->opacity, s->tiling, mode, 0.0f);
-		p.river = DirectX::XMFLOAT4(s->level, s->maxDepth, s->riverEndZ, 0.0f);   // z = where the river water ends
+		p.look = DirectX::XMFLOAT4(s->opacity, s->tiling, 0.0f, 0.0f);
+		p.river = DirectX::XMFLOAT4(s->level, s->maxDepth, s->riverEndZ, 0.0f);
 		DirectX::XMFLOAT3 d = sun->getDirection();
 		p.sunDir = DirectX::XMFLOAT4(d.x, d.y, d.z, 64.0f);
 		DirectX::XMFLOAT3 c = camera->getPosition();
@@ -196,5 +192,5 @@ public:
 private:
 	WaterShader* shader; D3D* renderer;
 	ID3D11ShaderResourceView* waterTex; ID3D11ShaderResourceView* heightMap;
-	const WaterSettings* s; const float* time; Light* sun; Camera* camera; float mode;
+	const WaterSettings* s; const float* time; Light* sun; Camera* camera;
 };

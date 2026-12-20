@@ -1,6 +1,3 @@
-// Generic full-screen post-processing shader (bloom bright pass, composite, emissive materials).
-// Uses texture_vs + the pixel shader given to the constructor. Two input textures (t0, t1) and
-// eight floats of parameters (two float4) that the pixel shader reads from cbuffer PostBuffer : register(b0).
 #pragma once
 
 #include "DXF.h"

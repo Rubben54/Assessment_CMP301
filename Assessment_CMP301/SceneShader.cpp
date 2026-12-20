@@ -7,7 +7,6 @@ SceneShader::SceneShader(ID3D11Device* device, HWND hwnd) : BaseShader(device, h
 
 SceneShader::~SceneShader()
 {
-	// Release the matrix buffer.
 	if (matrixBuffer)
 	{
 		matrixBuffer->Release();
@@ -23,17 +22,14 @@ SceneShader::~SceneShader()
 		shadowSamplerState->Release();
 		shadowSamplerState = 0;
 	}
-	// Release base shader components
 	BaseShader::~BaseShader();
 }
 
 void SceneShader::initShader(const wchar_t* vs, const wchar_t* ps)
 {
-	// Load (+ compile) shader files
 	loadVertexShader(vs);
 	loadPixelShader(ps);
 
-	// Setup the description of the dynamic matrix constant buffer that is in the vertex shader.
 	D3D11_BUFFER_DESC matrixBufferDesc{};
 	matrixBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
 	matrixBufferDesc.ByteWidth = sizeof(MatrixBufferType);
@@ -42,7 +38,6 @@ void SceneShader::initShader(const wchar_t* vs, const wchar_t* ps)
 	matrixBufferDesc.MiscFlags = 0;
 	matrixBufferDesc.StructureByteStride = 0;
 
-	// Create the constant buffer pointer so we can access the vertex shader constant buffer from within this class.
 	renderer->CreateBuffer(&matrixBufferDesc, NULL, &matrixBuffer);
 
 	D3D11_BUFFER_DESC lightBufferDesc{};
@@ -53,7 +48,6 @@ void SceneShader::initShader(const wchar_t* vs, const wchar_t* ps)
 	lightBufferDesc.MiscFlags = 0;
 	lightBufferDesc.StructureByteStride = 0;
 
-	// Create the constant buffer pointer so we can access the vertex shader constant buffer from within this class.
 	renderer->CreateBuffer(&lightBufferDesc, NULL, &lightBuffer);
 
 	// Sampler for the object's texture (wrap, anisotropic, same as the terrain)
@@ -104,7 +98,6 @@ void SceneShader::setShaderParameters(ID3D11DeviceContext* deviceContext, const 
 	}
 	deviceContext->Unmap(matrixBuffer, 0);
 	deviceContext->VSSetConstantBuffers(0, 1, &matrixBuffer);
-	// Lights
 	deviceContext->Map(lightBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
 	LightBufferType* lightPtr = (LightBufferType*)mappedResource.pData;
 	lightPtr->ambientColour = lights[0]->getAmbientColour();

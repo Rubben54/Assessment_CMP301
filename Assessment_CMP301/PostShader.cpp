@@ -12,7 +12,6 @@ PostShader::~PostShader()
 	if (postBuffer) { postBuffer->Release(); postBuffer = 0; }
 	if (layout) { layout->Release(); layout = 0; }
 
-	//Release base shader components
 	BaseShader::~BaseShader();
 }
 

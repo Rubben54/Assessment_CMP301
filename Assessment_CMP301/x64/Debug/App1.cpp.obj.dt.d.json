@@ -386,7 +386,8 @@
             "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\internal\\transform.h",
             "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\meshrenderer.h",
             "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\material.h",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\examplematerials.h"
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\examplematerials.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\scenedata.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

@@ -25,7 +25,7 @@ float4 main(InputType input) : SV_TARGET
     
     float4 tex = texture0.Sample(sampler0, input.tex);
     if (tex.a < 0.5f)
-        discard;   // cut-out foliage (leaf textures are mostly transparent)
+        discard;  
 
     return float4(saturate(lighting), 1.0f) * tex;
 }

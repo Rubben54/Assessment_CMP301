@@ -131,6 +131,9 @@
     <ClInclude Include="TerrainTess.h">
       <Filter>Header Files\Shaders</Filter>
     </ClInclude>
+    <ClInclude Include="SceneData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="TerrainDepthShader.h">
       <Filter>Header Files\Shaders</Filter>
     </ClInclude>
@@ -144,7 +147,7 @@
       <Filter>Header Files\Shaders</Filter>
     </ClInclude>
     <ClInclude Include="WaterShader.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Shaders</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

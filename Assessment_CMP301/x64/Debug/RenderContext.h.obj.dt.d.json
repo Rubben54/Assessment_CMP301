@@ -1,7 +1,7 @@
 {
     "Version": "1.1",
     "Data": {
-        "Source": "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301_graphicsprogramming\\e7_blur\\scene\\rendercontext.h",
+        "Source": "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\rendering\\rendercontext.h",
         "ProvidedModule": "",
         "Includes": [
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\d3d11.h",

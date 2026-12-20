@@ -1,5 +1,4 @@
-// FINAL PASS: scene + bloom, then vignette  (to be written by Ruben)
-// t0 = the finished scene (full size), t1 = the blurred bright pass (HALF size, the linear sampler enlarges it)
+// FINAL PASS: scene + bloom, then vignette 
 Texture2D sceneTexture : register(t0);
 Texture2D bloomTexture : register(t1);
 SamplerState sampler0 : register(s0);

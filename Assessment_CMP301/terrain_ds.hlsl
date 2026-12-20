@@ -1,7 +1,3 @@
-// Domain shader of the tessellated terrain, main pass. The tessellator gives every new vertex a domain location
-// (u, v) inside the patch; this shader places it: interpolation of the control points, displacement by the height
-// map, normal, and the positions in light space that the old vertex shader produced.
-
 Texture2D heightMap : register(t0);
 SamplerState heightMapSampler : register(s0);
 
@@ -44,7 +40,7 @@ struct OutputType
     float2 tex : TEXCOORD0;
     float3 normal : NORMAL;
     float islandHeight : TEXCOORD1;
-    float tessLevel : TEXCOORD6;     // average tessellation factor of this patch (debug colours in terrain_ps)
+    float tessLevel : TEXCOORD6;    
 };
 
 float SampleHeight(float2 uv)

@@ -1,5 +1,3 @@
-// Emissive surface (lamp wax): texture * colour * intensity, no lighting.
-// The result is allowed to go above 1.0 (render textures are float), which is what lets the bloom bright pass pick the lamps up.
 Texture2D texture0 : register(t0);
 SamplerState sampler0 : register(s0);
 

@@ -56,7 +56,7 @@ private:
 	ID3D11Buffer* terrainBuffer = nullptr;
 	ID3D11Buffer* lightBuffer = nullptr;
 	ID3D11SamplerState* shadowSamplerState = nullptr;
-	ID3D11Buffer* tessBuffer = nullptr;       // hull shader constants (camera, factor parameters)
+	ID3D11Buffer* tessBuffer = nullptr;
 	ID3D11Query* statsQuery = nullptr;
 	bool statsActive = false;                 // Begin() was called for this frame
 	bool statsInFlight = false;               // a finished query is waiting for GetData()

@@ -19,13 +19,11 @@ public:
 	bool operator==(const GameObject& other) const { return name == other.name; }
 	bool operator!=(const GameObject& other) const { return !(*this == other); }
 
-	// --- hierarchy ---
 	GameObject* AddChild(std::unique_ptr<GameObject> child);		
 	std::unique_ptr<GameObject> RemoveChild(GameObject* child);		
 	std::vector<std::unique_ptr<GameObject>>& GetChildren() { return children; }
 	void Find(const std::string& name, std::vector<GameObject*>& results);
 
-	// --- components ---
 	Component* AddComponent(std::unique_ptr<Component> component);
 
 	template<typename T, typename... Args>
@@ -52,7 +50,6 @@ public:
 
 	void RemoveComponent(Component* component);
 
-	// --- per frame ---
 	void Update(float deltaTime);
 	void Render(const RenderContext& rc);
 

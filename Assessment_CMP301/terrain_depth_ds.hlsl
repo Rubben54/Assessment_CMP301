@@ -1,7 +1,3 @@
-// Domain shader of the tessellated terrain for the shadow depth passes (sun and spot lights): same placement of the
-// vertices as terrain_ds.hlsl, but only the position in the light's clip space is needed. It uses terrain_vs.hlsl
-// and terrain_hs.hlsl too, so the terrain in a shadow map has the same triangles as the one the camera sees.
-
 Texture2D heightMap : register(t0);
 SamplerState heightMapSampler : register(s0);
 

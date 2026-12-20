@@ -17,8 +17,8 @@ public:
 	struct WaterParams
 	{
 		XMFLOAT4 wave;    // x time, y amplitude, z frequency, w speed
-		XMFLOAT4 look;    // x opacity, y tiling, z mode (0 river, 1 waterfall, 2 mist), w unused
-		XMFLOAT4 river;   // x level, y maxDepth, zw unused
+		XMFLOAT4 look;    // x opacity, y tiling, zw unused
+		XMFLOAT4 river;   // x level, y maxDepth, z river end (world z), w unused
 		XMFLOAT4 sunDir;  // xyz direction the sun shines in, w specular power
 		XMFLOAT4 camPos; 
 	};

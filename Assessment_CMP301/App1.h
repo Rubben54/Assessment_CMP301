@@ -1,9 +1,7 @@
-// Application.h
 #ifndef _APP1_H
 #define _APP1_H
 
-// Includes
-#include "DXF.h"	// include dxframework
+#include "DXF.h"
 #include "DepthShader.h"
 #include "LightShader.h"
 #include "TextureShader.h"
@@ -53,7 +51,23 @@ protected:
 	void updateLights();
 	void updateWater();
 
-	// --- scene props (trees, lamps) ---
+	void loadTextures();
+	void createMeshes(int screenWidth, int screenHeight);
+	void createShaders(HWND hwnd);
+	void createRenderTargets(int screenWidth, int screenHeight);
+	void createLights();
+	void createMaterials();
+	void createTerrain();
+	void createProps();
+	void createWater();
+
+	void guiGeneral();
+	void guiLights();
+	void guiPost();
+	void guiTerrain();
+	void guiWater();
+	void debugShadowViews(const XMMATRIX& worldMatrix, const XMMATRIX& orthoViewMatrix, const XMMATRIX& orthoMatrix);
+
 	// One AModel per material of a model (bark, leaves, ...), each drawn with its own texture
 	struct ModelParts
 	{
@@ -64,18 +78,16 @@ protected:
 
 	ModelParts loadModelParts(const std::string& file, const std::vector<std::pair<const char*, const wchar_t*>>& partTextures);
 	GameObject* addModelInstance(const std::string& name, const ModelParts& parts);
-	float terrainHeight01(float x, float z) const;   // height map value (0..1) at a world position, read on the CPU
-	void updateProps();                               // keeps props on the terrain and the lamp lights on their lamps
+	float terrainHeight01(float x, float z) const;
+	void updateProps();
 
 private:
-	CubeMesh* cubeMesh;
 	PlaneMesh* planeMesh;
-	TerrainPatchMesh* terrainMesh;   // 4-control-point patches drawn by the terrain's hull / domain shaders
+	TerrainPatchMesh* terrainMesh;
 	WaterShader* waterShader;
 	OrthoMesh* orthoMesh;
 	OrthoMesh* debugMesh;
 	DepthShader* depthShader;
-	LightShader* lightShader;
 	TextureShader* textureShader;
 	TerrainShader* terrainShader;
 	SceneShader* sceneShader;
@@ -91,7 +103,7 @@ private:
 	RenderTexture* brightTexture;
 	RenderTexture* horizontalBlurTexture;
 	RenderTexture* verticalBlurTexture;
-	OrthoMesh* smallOrthoMesh;      // half size quad for the passes that draw into the half size textures
+	OrthoMesh* smallOrthoMesh;
 	PostShader* brightShader;
 	PostShader* compositeShader;
 	PostShader* emissiveShader;
@@ -109,18 +121,15 @@ private:
 	WaterSettings water;
 
 	GameObject root{ "root" };                
-	GameObject* cubeObject = nullptr; 
-	GameObject* testCube = nullptr;
-	GameObject* waterObj; 
+	GameObject* terrainObject = nullptr;
+	GameObject* waterObj = nullptr;
 
-	std::unique_ptr<LitMaterial> cubeMaterial;
-	std::unique_ptr<SceneMaterial> brickMaterial;
 	std::unique_ptr<TerrainMaterial> terrainMaterial;
 	std::unique_ptr<TerrainDepthMaterial> terrainDepthMaterial;
 	std::unique_ptr<DepthMaterial> depthMaterial;
 	std::unique_ptr<WaterMaterial> waterMaterial;
 
-	TerrainTessSettings tess;        // UI: dynamic tessellation parameters (read by the terrain materials every frame)
+	TerrainTessSettings tess;
 	float heightScale = 60.0f;
 	float uvStep = 1.0f / TERRAIN_RES;
 	float cellSize = uvStep * TERRAIN_RES;
@@ -149,7 +158,12 @@ private:
 	float lightColour[3][3] = { {1.0f, 1.0f, 1.0f}, {1.0f, 0.75f, 0.4f}, {0.4f, 0.7f, 1.0f} };
 	float lightIntensity[3] = { 1.0f, 2.0f, 2.0f };
 
-	// Post processing settings (UI)
+	// Sun rotation (degrees), spot lights as an offset from their lantern and a direction
+	float sunRotationY = 45.0f;
+	float sunRotationX = 35.3f;
+	float spotOffset[2][3] = { {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f} };
+	float spotDirection[2][3] = { {0.05f, -1.0f, 0.05f}, {0.05f, -1.0f, 0.05f} };
+
 	bool bloomOn = true;
 	float bloomThreshold = 0.8f;    // luminance above which a pixel starts to glow
 	float bloomKnee = 0.2f;         // width of the soft transition above the threshold

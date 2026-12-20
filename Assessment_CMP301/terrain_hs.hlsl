@@ -1,14 +1,3 @@
-// Hull shader of the tessellated terrain. Used by BOTH the main pass and the shadow depth pass, so the terrain
-// seen from a light has exactly the same triangles as the terrain seen from the camera (the factors depend on
-// the camera position only).
-//
-// Patch = 4 control points, in this order (x to the right, z up, u along x, v along z):
-//   0 = (x0, z0)   1 = (x0, z1)   2 = (x1, z1)   3 = (x1, z0)
-// Quad domain edges (the order of SV_TessFactor):
-//   edge 0: u = 0   control points 0-1        edge 1: v = 0   control points 0-3
-//   edge 2: u = 1   control points 3-2        edge 3: v = 1   control points 1-2
-// SV_InsideTessFactor: [0] subdivides along u (edges 1 and 3), [1] along v (edges 0 and 2).
-
 Texture2D heightMap : register(t0);
 SamplerState heightMapSampler : register(s0);
 
@@ -38,8 +27,6 @@ struct ConstantOutput
     float inside[2] : SV_InsideTessFactor;
 };
 
-// Factor of ONE edge, from the data of that edge only (its two corners, in the patch's local space, and their UVs).
-// Two patches that share an edge compute the same corner pair, so they get the same factor and no crack opens.
 float EdgeFactor(float3 localA, float3 localB, float2 uvA, float2 uvB)
 {
     

@@ -7,7 +7,6 @@ TerrainShader::TerrainShader(ID3D11Device* device, HWND hwnd) : BaseShader(devic
 
 TerrainShader::~TerrainShader()
 {
-	// Release the matrix buffer.
 	if (matrixBuffer)
 	{
 		matrixBuffer->Release();
@@ -44,18 +43,15 @@ TerrainShader::~TerrainShader()
 		statsQuery = 0;
 	}
 
-	// Release base shader components
 	BaseShader::~BaseShader();
 }
 
 void TerrainShader::initShader(const wchar_t* vs, const wchar_t* ps)
 {
-	// Load (+ compile) shader files
 	loadVertexShader(vs);
 	loadHullShader(L"terrain_hs.cso");
 	loadDomainShader(L"terrain_ds.cso");
 	loadPixelShader(ps);
-	// Setup the description of the dynamic matrix constant buffer that is in the vertex shader.
 	D3D11_BUFFER_DESC matrixBufferDesc{};
 	matrixBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
 	matrixBufferDesc.ByteWidth = sizeof(MatrixBufferType);
@@ -63,7 +59,6 @@ void TerrainShader::initShader(const wchar_t* vs, const wchar_t* ps)
 	matrixBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
 	matrixBufferDesc.MiscFlags = 0;
 	matrixBufferDesc.StructureByteStride = 0;
-	// Create the constant buffer pointer so we can access the vertex shader constant buffer from within this class.
 	renderer->CreateBuffer(&matrixBufferDesc, NULL, &matrixBuffer);
 
 
@@ -74,7 +69,6 @@ void TerrainShader::initShader(const wchar_t* vs, const wchar_t* ps)
 	terrainBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
 	terrainBufferDesc.MiscFlags = 0;
 	terrainBufferDesc.StructureByteStride = 0;
-	// Create the constant buffer pointer so we can access the vertex shader constant buffer from within this class.
 	renderer->CreateBuffer(&terrainBufferDesc, NULL, &terrainBuffer);
 
 
@@ -85,7 +79,6 @@ void TerrainShader::initShader(const wchar_t* vs, const wchar_t* ps)
 	lightBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
 	lightBufferDesc.MiscFlags = 0;
 	lightBufferDesc.StructureByteStride = 0;
-	// Create the constant buffer pointer so we can access the vertex shader constant buffer from within this class.
 	renderer->CreateBuffer(&lightBufferDesc, NULL, &lightBuffer);
 
 	D3D11_BUFFER_DESC tessBufferDesc{};
@@ -150,7 +143,6 @@ void TerrainShader::setShaderParameters(ID3D11DeviceContext* deviceContext, cons
 	deviceContext->Unmap(matrixBuffer, 0);
 	deviceContext->DSSetConstantBuffers(0, 1, &matrixBuffer);   // the domain shader does what the vertex shader used to do
 
-	// Terrain parameters
 	deviceContext->Map(terrainBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
 	TerrainBufferType* terrainPtr = (TerrainBufferType*)mappedResource.pData;
 	terrainPtr->heightScale = heightScale;
@@ -159,7 +151,6 @@ void TerrainShader::setShaderParameters(ID3D11DeviceContext* deviceContext, cons
 	terrainPtr->padding = 0.f;
 	deviceContext->Unmap(terrainBuffer, 0);
 
-	// Lights
 	deviceContext->Map(lightBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
 	LightBufferType* lightPtr = (LightBufferType*)mappedResource.pData;
 	lightPtr->ambientColour = lights[0]->getAmbientColour();
@@ -178,7 +169,6 @@ void TerrainShader::setShaderParameters(ID3D11DeviceContext* deviceContext, cons
 	}
 	deviceContext->Unmap(lightBuffer, 0);
 
-	// Tessellation constants for the hull shader (camera position and factor parameters)
 	deviceContext->Map(tessBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
 	FillTerrainTessBuffer((TerrainTessBuffer*)mappedResource.pData, world, cameraPos, tess, heightScale);
 	deviceContext->Unmap(tessBuffer, 0);
