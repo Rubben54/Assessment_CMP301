@@ -2,7 +2,7 @@
 
 TerrainDepthShader::TerrainDepthShader(ID3D11Device* device, HWND hwnd) : BaseShader(device, hwnd)
 {
-	initShader(L"terrain_depth_vs.cso", nullptr);
+	initShader(L"terrain_vs.cso", nullptr);
 }
 
 TerrainDepthShader::~TerrainDepthShader()
@@ -18,6 +18,11 @@ TerrainDepthShader::~TerrainDepthShader()
 		terrainBuffer->Release();
 		terrainBuffer = 0;
 	}
+	if (tessBuffer)
+	{
+		tessBuffer->Release();
+		tessBuffer = 0;
+	}
 	// Release base shader components
 	BaseShader::~BaseShader();
 }
@@ -25,7 +30,9 @@ TerrainDepthShader::~TerrainDepthShader()
 void TerrainDepthShader::initShader(const wchar_t* vs, const wchar_t* ps)
 {
 	// Load (+ compile) shader files
-	loadVertexShader(vs);
+	loadVertexShader(vs);                        // same pass-through vertex and hull shaders as the main pass
+	loadHullShader(L"terrain_hs.cso");
+	loadDomainShader(L"terrain_depth_ds.cso");   // no pixel shader: depth only
 
 	// Setup the description of the dynamic matrix constant buffer that is in the vertex shader.
 	D3D11_BUFFER_DESC depthBufferDesc{};
@@ -60,9 +67,17 @@ void TerrainDepthShader::initShader(const wchar_t* vs, const wchar_t* ps)
 
 	// Create the constant buffer pointer so we can access the vertex shader constant buffer from within this class.
 	renderer->CreateBuffer(&terrainBufferDesc, NULL, &terrainBuffer);
+
+	D3D11_BUFFER_DESC tessBufferDesc{};
+	tessBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
+	tessBufferDesc.ByteWidth = sizeof(TerrainTessBuffer);
+	tessBufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+	tessBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+	renderer->CreateBuffer(&tessBufferDesc, NULL, &tessBuffer);
 }
 
-void TerrainDepthShader::setShaderParameters(ID3D11DeviceContext* deviceContext, const XMMATRIX& world, const XMMATRIX& view, const XMMATRIX& projection, ID3D11ShaderResourceView* heightMap, float heightScale)
+void TerrainDepthShader::setShaderParameters(ID3D11DeviceContext* deviceContext, const XMMATRIX& world, const XMMATRIX& view, const XMMATRIX& projection, ID3D11ShaderResourceView* heightMap, float heightScale,
+	const XMFLOAT3& cameraPos, const TerrainTessSettings& tess)
 {
 	HRESULT result;
 	D3D11_MAPPED_SUBRESOURCE mappedResource;
@@ -80,7 +95,7 @@ void TerrainDepthShader::setShaderParameters(ID3D11DeviceContext* deviceContext,
 	dataPtr->projection = tproj;
 	deviceContext->Unmap(depthBuffer, 0);	// Unlock the constant buffer.
 	bufferNumber = 0;	// Set the position of the constant buffer in the vertex shader.
-	deviceContext->VSSetConstantBuffers(bufferNumber, 1, &depthBuffer);
+	deviceContext->DSSetConstantBuffers(bufferNumber, 1, &depthBuffer);
 	TerrainBufferType* terrainPtr;
 	deviceContext->Map(terrainBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
 	terrainPtr = (TerrainBufferType*)mappedResource.pData;
@@ -88,8 +103,16 @@ void TerrainDepthShader::setShaderParameters(ID3D11DeviceContext* deviceContext,
 	terrainPtr->padding = XMFLOAT3(0.f, 0.f, 0.f);
 	deviceContext->Unmap(terrainBuffer, 0);
 	bufferNumber = 1;	// Set the position of the constant buffer in the vertex shader.
-	deviceContext->VSSetConstantBuffers(bufferNumber, 1, &terrainBuffer);
+	deviceContext->DSSetConstantBuffers(bufferNumber, 1, &terrainBuffer);
 
-	deviceContext->VSSetShaderResources(0, 1, &heightMap);
-	deviceContext->VSSetSamplers(0, 1, &sampleState);
-}
+	// Hull shader constants (the world matrix passed here is the one of the terrain object)
+	deviceContext->Map(tessBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
+	FillTerrainTessBuffer((TerrainTessBuffer*)mappedResource.pData, world, cameraPos, tess, heightScale);
+	deviceContext->Unmap(tessBuffer, 0);
+	deviceContext->HSSetConstantBuffers(0, 1, &tessBuffer);
+	deviceContext->HSSetShaderResources(0, 1, &heightMap);
+	deviceContext->HSSetSamplers(0, 1, &sampleState);
+
+	deviceContext->DSSetShaderResources(0, 1, &heightMap);
+	deviceContext->DSSetSamplers(0, 1, &sampleState);
+}

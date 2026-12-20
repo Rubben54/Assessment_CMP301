@@ -433,7 +433,12 @@
             "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\include\\rendertexture.h",
             "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\include\\shadowmap.h",
             "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\terrainshader.h",
-            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\terraindepthshader.h"
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\terraintess.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\terraindepthshader.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\depthshader.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\sceneshader.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\postshader.h",
+            "e:\\echo\\assessment_cmp301\\assessment_cmp301_graphicsprogramming\\assessment_cmp301\\assessment_cmp301\\watershader.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

@@ -10,6 +10,21 @@
       <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\depth_vs.cso</FullPath>
     </ContentFile>
     <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\scene_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\scene_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\bright_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\composite_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\emissive_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
       <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\horizontalBlur_ps.cso</FullPath>
     </ContentFile>
     <ContentFile>
@@ -34,13 +49,25 @@
       <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\verticalBlur_vs.cso</FullPath>
     </ContentFile>
     <ContentFile>
-      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\terrain_depth_vs.cso</FullPath>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\terrain_depth_ds.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\terrain_ds.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\terrain_hs.cso</FullPath>
     </ContentFile>
     <ContentFile>
       <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\terrain_ps.cso</FullPath>
     </ContentFile>
     <ContentFile>
       <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\terrain_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\water_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>E:\ECHO\Assessment_CMP301\Assessment_CMP301_GraphicsProgramming\Assessment_CMP301\Assessment_CMP301\water_vs.cso</FullPath>
     </ContentFile>
   </ContentFiles>
   <SatelliteDlls />

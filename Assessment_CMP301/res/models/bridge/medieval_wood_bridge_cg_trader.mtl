@@ -1,0 +1,26 @@
+# Blender 3.4.1 MTL File: 'medieval_wood_bridge_cg_trader.blend'
+# www.blender.org
+
+newmtl mat_bridge_1
+Ka 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd textures/mat_bridge_1_Base_Color.PNG
+map_Ks textures/mat_bridge_1_Specular.PNG
+map_Ns textures/mat_bridge_1_Roughness.PNG
+map_refl textures/mat_bridge_1_Metallic.PNG
+map_Bump -bm 1.000000 textures/mat_bridge_1_Normal.PNG
+
+newmtl mat_bridge_2
+Ka 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd textures/mat_bridge_2_Base_Color.PNG
+map_Ks textures/mat_bridge_2_Specular.PNG
+map_Ns textures/mat_bridge_2_Roughness.PNG
+map_refl textures/mat_bridge_2_Metallic.PNG
+map_Bump -bm 1.000000 textures/mat_bridge_2_Normal.PNG

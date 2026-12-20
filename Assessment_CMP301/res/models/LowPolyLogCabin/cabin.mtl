@@ -1,0 +1,6 @@
+newmtl Cabin
+Ka 1 1 1
+Kd 1 1 1
+d 1.0
+illum 1
+map_Kd Texture.png

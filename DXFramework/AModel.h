@@ -28,6 +28,12 @@ public:
 	* @param file path to model file
 	*/
 	AModel(ID3D11Device* device, const std::string& file);
+
+	/** \brief Same, but only loads the parts of the model that use the given material name (as written in the .mtl file).
+	*
+	* Lets one OBJ with several materials (bark + leaves, metal + wood, ...) become several meshes, each drawn with its own texture.
+	*/
+	AModel(ID3D11Device* device, const std::string& file, const std::string& materialName);
 	~AModel();
 
 protected:
@@ -39,6 +45,7 @@ protected:
 	void processNode(const aiNode* node, const aiScene* scene);
 	void processMesh(const aiMesh* mesh, const aiScene* scene);
 	ID3D11Device* device;
+	std::string materialFilter;   // empty = load every mesh in the file
 	std::vector<VertexType> vertices;
 	std::vector<unsigned long> indices;
 };

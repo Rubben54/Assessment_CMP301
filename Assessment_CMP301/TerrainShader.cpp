@@ -32,6 +32,18 @@ TerrainShader::~TerrainShader()
 		shadowSamplerState = 0;
 	}
 
+	if (tessBuffer)
+	{
+		tessBuffer->Release();
+		tessBuffer = 0;
+	}
+
+	if (statsQuery)
+	{
+		statsQuery->Release();
+		statsQuery = 0;
+	}
+
 	// Release base shader components
 	BaseShader::~BaseShader();
 }
@@ -40,6 +52,8 @@ void TerrainShader::initShader(const wchar_t* vs, const wchar_t* ps)
 {
 	// Load (+ compile) shader files
 	loadVertexShader(vs);
+	loadHullShader(L"terrain_hs.cso");
+	loadDomainShader(L"terrain_ds.cso");
 	loadPixelShader(ps);
 	// Setup the description of the dynamic matrix constant buffer that is in the vertex shader.
 	D3D11_BUFFER_DESC matrixBufferDesc{};
@@ -74,6 +88,17 @@ void TerrainShader::initShader(const wchar_t* vs, const wchar_t* ps)
 	// Create the constant buffer pointer so we can access the vertex shader constant buffer from within this class.
 	renderer->CreateBuffer(&lightBufferDesc, NULL, &lightBuffer);
 
+	D3D11_BUFFER_DESC tessBufferDesc{};
+	tessBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
+	tessBufferDesc.ByteWidth = sizeof(TerrainTessBuffer);
+	tessBufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+	tessBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+	renderer->CreateBuffer(&tessBufferDesc, NULL, &tessBuffer);
+
+	D3D11_QUERY_DESC queryDesc{};
+	queryDesc.Query = D3D11_QUERY_PIPELINE_STATISTICS;
+	renderer->CreateQuery(&queryDesc, &statsQuery);
+
 
 	D3D11_SAMPLER_DESC samplerDesc;
 	samplerDesc.Filter = D3D11_FILTER_ANISOTROPIC;
@@ -106,7 +131,8 @@ void TerrainShader::initShader(const wchar_t* vs, const wchar_t* ps)
 void TerrainShader::setShaderParameters(ID3D11DeviceContext* deviceContext, const XMMATRIX& world, const XMMATRIX& view, const XMMATRIX& projection,
 	ID3D11ShaderResourceView* grassTexture, ID3D11ShaderResourceView* rockTexture, ID3D11ShaderResourceView* mudTexture, ID3D11ShaderResourceView* heightMap,
 	Light* const* lights, ID3D11ShaderResourceView* const* shadowMaps,
-	float heightScale, float uvStep, float cellSize, bool debugNormals, float shadowBias, float spotAngleDegrees)
+	float heightScale, float uvStep, float cellSize, bool debugNormals, float shadowBias, float spotAngleDegrees,
+	const XMFLOAT3& cameraPos, const TerrainTessSettings& tess)
 {
 	D3D11_MAPPED_SUBRESOURCE mappedResource;
 
@@ -122,7 +148,7 @@ void TerrainShader::setShaderParameters(ID3D11DeviceContext* deviceContext, cons
 		dataPtr->lightProjection[i] = XMMatrixTranspose(i == 0 ? lights[i]->getOrthoMatrix() : lights[i]->getProjectionMatrix());
 	}
 	deviceContext->Unmap(matrixBuffer, 0);
-	deviceContext->VSSetConstantBuffers(0, 1, &matrixBuffer);
+	deviceContext->DSSetConstantBuffers(0, 1, &matrixBuffer);   // the domain shader does what the vertex shader used to do
 
 	// Terrain parameters
 	deviceContext->Map(terrainBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
@@ -137,7 +163,7 @@ void TerrainShader::setShaderParameters(ID3D11DeviceContext* deviceContext, cons
 	deviceContext->Map(lightBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
 	LightBufferType* lightPtr = (LightBufferType*)mappedResource.pData;
 	lightPtr->ambientColour = lights[0]->getAmbientColour();
-	lightPtr->params = XMFLOAT4(debugNormals ? 1.0f : 0.0f, shadowBias, shadowBias * 100.0f, 0.0f);   // spot bias is in world units
+	lightPtr->params = XMFLOAT4(debugNormals ? 1.0f : 0.0f, shadowBias, shadowBias * 100.0f, tess.debugColour ? 1.0f : 0.0f);   // spot bias is in world units; w = debug tessellation colours
 	float spotCos = cosf(XMConvertToRadians(spotAngleDegrees));
 	for (int i = 0; i < 3; i++)
 	{
@@ -152,9 +178,18 @@ void TerrainShader::setShaderParameters(ID3D11DeviceContext* deviceContext, cons
 	}
 	deviceContext->Unmap(lightBuffer, 0);
 
-	deviceContext->VSSetConstantBuffers(1, 1, &terrainBuffer);
-	deviceContext->VSSetShaderResources(0, 1, &heightMap);
-	deviceContext->VSSetSamplers(0, 1, &sampleState);
+	// Tessellation constants for the hull shader (camera position and factor parameters)
+	deviceContext->Map(tessBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
+	FillTerrainTessBuffer((TerrainTessBuffer*)mappedResource.pData, world, cameraPos, tess, heightScale);
+	deviceContext->Unmap(tessBuffer, 0);
+
+	deviceContext->HSSetConstantBuffers(0, 1, &tessBuffer);
+	deviceContext->HSSetShaderResources(0, 1, &heightMap);
+	deviceContext->HSSetSamplers(0, 1, &sampleState);
+
+	deviceContext->DSSetConstantBuffers(1, 1, &terrainBuffer);
+	deviceContext->DSSetShaderResources(0, 1, &heightMap);
+	deviceContext->DSSetSamplers(0, 1, &sampleState);
 
 	deviceContext->PSSetConstantBuffers(0, 1, &lightBuffer);
 	deviceContext->PSSetShaderResources(0, 1, &grassTexture);
@@ -164,4 +199,37 @@ void TerrainShader::setShaderParameters(ID3D11DeviceContext* deviceContext, cons
 	deviceContext->PSSetShaderResources(4, 3, shadowMaps);   // t4 = sun, t5 = spot 1, t6 = spot 2
 	deviceContext->PSSetSamplers(0, 1, &sampleState);
 	deviceContext->PSSetSamplers(1, 1, &shadowSamplerState);
+}
+
+void TerrainShader::beginStats(ID3D11DeviceContext* deviceContext)
+{
+	if (!statsQuery) return;
+
+	// Collect the result of an earlier frame if it is ready (never waits for the GPU)
+	if (statsInFlight)
+	{
+		D3D11_QUERY_DATA_PIPELINE_STATISTICS stats;
+		if (deviceContext->GetData(statsQuery, &stats, sizeof(stats), D3D11_ASYNC_GETDATA_DONOTFLUSH) == S_OK)
+		{
+			lastTriangles = stats.CInvocations;
+			statsInFlight = false;
+		}
+	}
+
+	// Only start a new measurement when the query is free
+	if (!statsInFlight)
+	{
+		deviceContext->Begin(statsQuery);
+		statsActive = true;
+	}
+}
+
+void TerrainShader::endStats(ID3D11DeviceContext* deviceContext)
+{
+	if (statsActive)
+	{
+		deviceContext->End(statsQuery);
+		statsActive = false;
+		statsInFlight = true;
+	}
 }

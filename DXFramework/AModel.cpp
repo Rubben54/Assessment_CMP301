@@ -6,6 +6,13 @@ AModel::AModel(ID3D11Device* ldevice, const std::string& file)
 	importModel(file);
 }
 
+AModel::AModel(ID3D11Device* ldevice, const std::string& file, const std::string& materialName)
+{
+	device = ldevice;
+	materialFilter = materialName;
+	importModel(file);
+}
+
 AModel::~AModel()
 {
 
@@ -42,6 +49,27 @@ void AModel::importModel(const std::string& pFile)
 	if (scene)
 	{
 		processNode(scene->mRootNode, scene);
+	}
+
+	// Diagnostics: tell the user why a model came out empty instead of silently drawing nothing
+	if (!scene)
+	{
+		std::string msg = "AModel could not load '" + pFile + "':\n" + importer.GetErrorString();
+		MessageBoxA(NULL, msg.c_str(), "AModel", MB_OK);
+	}
+	else if (vertices.empty())
+	{
+		std::string msg = "AModel loaded '" + pFile + "' but no mesh matched";
+		if (!materialFilter.empty())
+			msg += " the material '" + materialFilter + "'";
+		msg += ".\nMeshes in file: " + std::to_string(scene->mNumMeshes) + "\nMaterials in file:";
+		for (unsigned int m = 0; m < scene->mNumMaterials; m++)
+		{
+			aiString n;
+			scene->mMaterials[m]->Get(AI_MATKEY_NAME, n);
+			msg += "\n  - " + std::string(n.C_Str());
+		}
+		MessageBoxA(NULL, msg.c_str(), "AModel", MB_OK);
 	}
 
 	// Set up the description of the static vertex buffer.
@@ -205,6 +233,23 @@ void AModel::processNode(const aiNode* node, const aiScene* scene)
 }
 void AModel::processMesh(const aiMesh* mesh, const aiScene* scene)
 {
+	// Optional filter: only take meshes that use the requested material
+	if (!materialFilter.empty())
+	{
+		aiString matName;
+		scene->mMaterials[mesh->mMaterialIndex]->Get(AI_MATKEY_NAME, matName);
+		// Assimp headers/lib mismatch: aiString comes back with its first 4 chars cut off,
+		// so accept either the exact name or the name without its first 4 characters.
+		const std::string got = matName.C_Str();
+		const bool match = (got == materialFilter) ||
+			(materialFilter.size() >= 4 && got == materialFilter.substr(4));
+		if (!match)
+			return;
+	}
+
+	// Several meshes end up in the same buffers, so their indices must be shifted by the vertices already stored
+	const unsigned long baseVertex = (unsigned long)vertices.size();
+
 	/*for (UINT i = 0; i < mesh->mNumVertices; i++)
 	{
 		VERTEX vertex;
@@ -267,7 +312,7 @@ void AModel::processMesh(const aiMesh* mesh, const aiScene* scene)
 		aiFace face = mesh->mFaces[i];
 
 		for (UINT j = 0; j < face.mNumIndices; j++)
-			indices.push_back(face.mIndices[j]);
+			indices.push_back(baseVertex + face.mIndices[j]);
 	}
 }
 

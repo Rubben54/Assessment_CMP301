@@ -26,6 +26,7 @@ RIVER_BED = 0.06         # constant height of the river floor
 RIVER_BED_HALF = 0.011   # half width of the flat floor
 RIVER_BANK_HALF = 0.032  # half width where the banks blend back to the terrain
 RIVER_SOURCE_V = 0.66    # the river starts here, at the foot of the middle mountain
+RIVER_END_V = 0.085      # the river ends here with a round end; between it and the island's front edge there is land
 MEANDER_AMP = 0.045
 MEANDER_FREQ = 2.0       # sine periods along the river
 
@@ -85,7 +86,8 @@ for (mu, mv, peak, rad) in MOUNTAINS:
 # ---- river: meandering centre line, round source, flat bed, soft banks ----
 centre = 0.5 + MEANDER_AMP * np.sin(v * MEANDER_FREQ * 2 * np.pi + 0.8) * smoothstep(0.0, 0.12, v)
 dv = np.maximum(0.0, v - RIVER_SOURCE_V)
-dist = np.sqrt((u - centre) ** 2 + dv ** 2)       # round end at the source
+dv_end = np.maximum(0.0, RIVER_END_V - v)
+dist = np.sqrt((u - centre) ** 2 + dv ** 2 + dv_end ** 2)   # round ends at the source and at the front
 widen = 1.0 + 0.30 * (1.0 - v)                    # a bit wider toward the front
 mask = 1.0 - smoothstep(RIVER_BED_HALF * widen, RIVER_BANK_HALF * widen, dist)
 bed = np.minimum(h, RIVER_BED)                    # never raise terrain that is already lower
